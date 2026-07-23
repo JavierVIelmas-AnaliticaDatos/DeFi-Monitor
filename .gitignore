@@ -1,0 +1,11 @@
+# Entorno Virtual
+env/
+venv/
+_pycache_/
+*.pyc
+
+# Variables de Entorno y Secretos
+.env
+
+# Archivos de SO
+.DS_Store
