@@ -14,12 +14,15 @@ st.set_page_config(
 
 # Cargar conexión a la base de datos
 load_dotenv()
-NEON_DB_URL = os.getenv("NEON_DB_URL")
+
+NEON_DB_URL = st.secrets.get("NEON_DB_URL", os.getenv("NEON_DB_URL"))
 
 if NEON_DB_URL and NEON_DB_URL.startswith("postgresql://"):
     NEON_DB_URL = NEON_DB_URL.replace("postgresql://", "postgresql+psycopg2://", 1)
+elif NEON_DB_URL and NEON_DB_URL.startswith("postgres://"):
+    NEON_DB_URL = NEON_DB_URL.replace("postgres://", "postgresql+psycopg2://", 1)
     
-NEON_DB_URL="postgresql://neondb_owner:npg_eRP58hDLymEr@ep-gentle-term-axqb3a3r-pooler.c-4.us-east-2.aws.neon.tech/neondb?sslmode=require&channel_binding=require"
+    
 @st.cache_resource
 def get_engine():
     return create_engine(NEON_DB_URL)
